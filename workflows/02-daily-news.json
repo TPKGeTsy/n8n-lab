@@ -6,31 +6,32 @@
         "rule": {
           "interval": [
             {
-              "field": "days",
-              "daysInterval": 1,
-              "triggerAtHour": 8,
-              "triggerAtMinute": 0
+              "triggerAtHour": 8
             }
           ]
         }
       },
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.4,
-      "position": [0, 0],
-      "id": "3f0c6a52-8d1e-4b7a-9c35-2e6f1a7b4d01",
+      "position": [
+        -128,
+        16
+      ],
+      "id": "1badb6cd-b98c-42a2-80bb-c22f8e622868",
       "name": "Schedule Trigger"
     },
     {
       "parameters": {
-        "method": "GET",
         "url": "https://api.spaceflightnewsapi.net/v4/articles/?limit=5",
-        "authentication": "none",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
-      "position": [224, 0],
-      "id": "a41d7e98-5b26-4f03-8e7c-9d0b3c5f6e02",
+      "position": [
+        96,
+        16
+      ],
+      "id": "c6588549-66b4-4032-92bc-6e7ee3b9acfc",
       "name": "HTTP Request"
     },
     {
@@ -49,22 +50,53 @@
       },
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
-      "position": [448, 0],
-      "id": "e95b3d07-2c84-4a1f-a6d9-7b8e0f1c5d04",
+      "position": [
+        320,
+        16
+      ],
+      "id": "bb33d810-582c-40e2-9fbe-cb4f81b11eb6",
       "name": "Edit Fields"
     }
   ],
+  "pinData": {},
   "connections": {
     "Schedule Trigger": {
-      "main": [[{ "node": "HTTP Request", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "HTTP Request": {
-      "main": [[{ "node": "Edit Fields", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
+  "active": false,
   "settings": {
     "executionOrder": "v1",
-    "timezone": "Asia/Bangkok"
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Bangkok",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
   },
-  "pinData": {}
+  "versionId": "787ec724-7cce-4cae-9df0-b28524feadf8",
+  "meta": {
+    "instanceId": "02d44a2dea38587aaaf8b856a1d0ad71088a3b7cee725c92a2b8b70fdb1ac3ae"
+  },
+  "nodeGroups": [],
+  "id": "eZn3MVN3kNFj2X1j",
+  "tags": []
 }
