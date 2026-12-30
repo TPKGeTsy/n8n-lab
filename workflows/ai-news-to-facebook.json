@@ -1,0 +1,413 @@
+[
+  {
+    "updatedAt": "2026-12-14T03:34:23.668Z",
+    "createdAt": "2026-12-14T03:05:23.498Z",
+    "id": "anhR9AuJ5i4Sfa2V",
+    "name": "AI News to Facebook",
+    "description": null,
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "triggerAtHour": 9
+              }
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.4,
+        "position": [
+          0,
+          0
+        ],
+        "id": "38932544-4d02-41c9-b36a-cd23ef8e1a80",
+        "name": "Schedule Trigger"
+      },
+      {
+        "parameters": {
+          "url": "https://news.google.com/rss/search?q=AI&hl=th&gl=TH&ceid=TH:th",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.rssFeedRead",
+        "typeVersion": 1.2,
+        "position": [
+          224,
+          0
+        ],
+        "id": "c942ba3f-a53f-433e-a44c-5ed6ab0c05b6",
+        "name": "RSS Read"
+      },
+      {
+        "parameters": {
+          "maxItems": 5
+        },
+        "type": "n8n-nodes-base.limit",
+        "typeVersion": 1,
+        "position": [
+          448,
+          0
+        ],
+        "id": "7ffee3e1-d9c2-4d6f-bf9f-42979e12bd83",
+        "name": "Limit"
+      },
+      {
+        "parameters": {
+          "fieldsToAggregate": {
+            "fieldToAggregate": [
+              {
+                "fieldToAggregate": "title"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.aggregate",
+        "typeVersion": 1,
+        "position": [
+          672,
+          0
+        ],
+        "id": "66418b4d-c94f-4df7-924d-53e60d773ac8",
+        "name": "Aggregate"
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "=เขียนโพสต์ Facebook สรุปข่าว AI ประจำวันที่ {{ $now.toFormat('dd/MM/yyyy') }}\nจากหัวข้อข่าวต่อไปนี้:\n{{ $json.title.join('\\n') }}",
+          "options": {
+            "systemMessage": "คุณคือแอดมินเพจที่เขียนโพสต์ Facebook ภาษาไทย\n1. ใช้เฉพาะข้อมูลจากหัวข้อข่าวที่ได้รับ ห้ามแต่งตัวเลข ชื่อ หรือเหตุการณ์เพิ่ม\n2. เลือก 3 ข่าวที่น่าสนใจที่สุด สรุปข่าวละ 1–2 ประโยค\n3. ท้ายแต่ละข่าวใส่ชื่อสำนักข่าวในวงเล็บ (ข้อความหลังเครื่องหมาย - ท้ายหัวข้อ)\n4. บรรทัดแรกเป็นหัวเรื่องสั้น บรรทัดท้ายเป็นคำถามชวนคุย\n5. ยาวไม่เกิน 800 ตัวอักษร แฮชแท็กไม่เกิน 3 อัน\n6. ตอบเป็นข้อความโพสต์อย่างเดียว ไม่มีคำอธิบายอื่น"
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 3.1,
+        "position": [
+          896,
+          0
+        ],
+        "id": "cc1ee231-abd9-45ad-b4e7-d68d203891cd",
+        "name": "AI Agent"
+      },
+      {
+        "parameters": {
+          "model": "openai/gpt-oss-120b",
+          "options": {
+            "temperature": 0.4
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+        "typeVersion": 1,
+        "position": [
+          768,
+          208
+        ],
+        "id": "148b6caf-c8b0-4a46-9343-7101b89d0bdf",
+        "name": "Groq Chat Model",
+        "credentials": {
+          "groqApi": {
+            "id": "MwSIp2OOoXPR4WyO",
+            "name": "Groq account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "9fea52a2-faab-4c1a-9a92-aca425a11d7e",
+                "leftValue": "={{ $json.output.length }} ",
+                "rightValue": 100,
+                "operator": {
+                  "type": "number",
+                  "operation": "gt"
+                }
+              },
+              {
+                "id": "a8d42482-f864-4afe-ae18-da67278bf703",
+                "leftValue": "={{ $json.output.length }} ",
+                "rightValue": 1500,
+                "operator": {
+                  "type": "number",
+                  "operation": "lt"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "looseTypeValidation": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          1264,
+          0
+        ],
+        "id": "05838c64-efad-446c-93c9-45e566c2c2be",
+        "name": "If"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://api.cloudflare.com/client/v4/accounts/c5b8bc45071ffd7bee720bc3b73aa46d/ai/run/@cf/black-forest-labs/flux-1-schnell",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpHeaderAuth",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "{\n  \"prompt\": \"Minimal flat illustration for a tech news post about artificial intelligence, clean background, soft colors, no text, no letters\",\n  \"steps\": 4\n}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          1488,
+          -96
+        ],
+        "id": "debaa854-fae1-4e81-97ef-e72019e9d03a",
+        "name": "Generate Image",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "Xl9EuIigeBhL4FtL",
+            "name": "Cloudflare Workers AI"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "operation": "toBinary",
+          "sourceProperty": "result.image",
+          "options": {
+            "fileName": "ai-image.jpg",
+            "mimeType": "image/jpeg"
+          }
+        },
+        "type": "n8n-nodes-base.convertToFile",
+        "typeVersion": 1.2,
+        "position": [
+          1712,
+          -96
+        ],
+        "id": "eff9d890-a161-4d98-b528-6a77ec8dc2da",
+        "name": "Convert to File"
+      },
+      {
+        "parameters": {
+          "operation": "write",
+          "fileName": "=/repo/images/ai-{{ $now.toFormat('yyyyMMdd-HHmm') }}.jpg",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.readWriteFile",
+        "typeVersion": 1.1,
+        "position": [
+          1936,
+          -96
+        ],
+        "id": "5b6f6fbd-d0e5-44bc-b1f4-4aaafb45980f",
+        "name": "Read/Write Files from Disk"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "\thttps://graph.facebook.com/v26.0/1520960924442492/photos",
+          "authentication": "genericCredentialType",
+          "genericAuthType": "httpQueryAuth",
+          "sendBody": true,
+          "contentType": "multipart-form-data",
+          "bodyParameters": {
+            "parameters": [
+              {
+                "parameterType": "formBinaryData",
+                "name": "source",
+                "inputDataFieldName": "data"
+              },
+              {
+                "name": "caption",
+                "value": "={{ $('AI Agent').item.json.output }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          2160,
+          -96
+        ],
+        "id": "092aacd2-49a4-4221-ac39-4a2208e63ed9",
+        "name": "HTTP Request",
+        "credentials": {
+          "httpQueryAuth": {
+            "id": "v3NpFv4ftJsUR8Xc",
+            "name": "Facebook Page Token"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Schedule Trigger": {
+        "main": [
+          [
+            {
+              "node": "RSS Read",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "RSS Read": {
+        "main": [
+          [
+            {
+              "node": "Limit",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Limit": {
+        "main": [
+          [
+            {
+              "node": "Aggregate",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Aggregate": {
+        "main": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Groq Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "AI Agent": {
+        "main": [
+          [
+            {
+              "node": "If",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "If": {
+        "main": [
+          [
+            {
+              "node": "Generate Image",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Generate Image": {
+        "main": [
+          [
+            {
+              "node": "Convert to File",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Convert to File": {
+        "main": [
+          [
+            {
+              "node": "Read/Write Files from Disk",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Read/Write Files from Disk": {
+        "main": [
+          [
+            {
+              "node": "HTTP Request",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate",
+      "timeSavedMode": "fixed",
+      "callerPolicy": "workflowsFromSameOwner",
+      "availableInMCP": false
+    },
+    "staticData": null,
+    "meta": {
+      "templateCredsSetupCompleted": true
+    },
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "fff676f5-6da8-4976-9879-68e345100797",
+    "activeVersionId": null,
+    "versionCounter": 63,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-14T03:05:23.500Z",
+        "createdAt": "2026-12-14T03:05:23.500Z",
+        "role": "workflow:owner",
+        "workflowId": "anhR9AuJ5i4Sfa2V",
+        "projectId": "ZteSNYH8KH2SVwZz",
+        "project": {
+          "updatedAt": "2026-12-14T02:58:02.449Z",
+          "createdAt": "2026-11-30T02:58:30.833Z",
+          "id": "ZteSNYH8KH2SVwZz",
+          "name": "ฐาปกร อินทรัตน์ <gamerkung2@gmail.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "3ee17079-bbf9-4d06-bbbd-82aadfa7e6ff"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]
