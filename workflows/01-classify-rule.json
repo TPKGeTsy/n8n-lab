@@ -60,9 +60,18 @@
                   "type": "string",
                   "operation": "contains"
                 }
+              },
+              {
+                "id": "55db5448-ec03-40ad-96e0-59a3e8d3a093",
+                "leftValue": "={{ $json['message '] }}",
+                "rightValue": "ขาด",
+                "operator": {
+                  "type": "string",
+                  "operation": "contains"
+                }
               }
             ],
-            "combinator": "and"
+            "combinator": "or"
           },
           "options": {}
         },
@@ -172,7 +181,7 @@
     "meta": null,
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "9d3659a7-0e5c-46fa-ad8a-ca6730a0be73",
+    "versionId": "20ec81b8-7cde-4659-93db-1ebc4c985943",
     "activeVersionId": null,
     "versionCounter": 29,
     "triggerCount": 0,
@@ -186,10 +195,10 @@
         "workflowId": "oo7CzWuhUrOQV7Rm",
         "projectId": "ZteSNYH8KH2SVwZz",
         "project": {
-          "updatedAt": "2026-11-30T02:59:45.479Z",
+          "updatedAt": "2026-12-14T02:58:02.449Z",
           "createdAt": "2026-11-30T02:58:30.833Z",
           "id": "ZteSNYH8KH2SVwZz",
-          "name": "Thapakorn Intarat <thapakorn.int@gmail.com>",
+          "name": "ฐาปกร อินทรัตน์ <gamerkung2@gmail.com>",
           "type": "personal",
           "icon": null,
           "description": null,
