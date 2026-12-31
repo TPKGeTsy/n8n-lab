@@ -187,26 +187,6 @@
     "triggerCount": 0,
     "sourceWorkflowId": null,
     "tags": [],
-    "shared": [
-      {
-        "updatedAt": "2026-11-30T03:17:10.496Z",
-        "createdAt": "2026-11-30T03:17:10.496Z",
-        "role": "workflow:owner",
-        "workflowId": "oo7CzWuhUrOQV7Rm",
-        "projectId": "ZteSNYH8KH2SVwZz",
-        "project": {
-          "updatedAt": "2026-12-14T02:58:02.449Z",
-          "createdAt": "2026-11-30T02:58:30.833Z",
-          "id": "ZteSNYH8KH2SVwZz",
-          "name": "ฐาปกร อินทรัตน์ <gamerkung2@gmail.com>",
-          "type": "personal",
-          "icon": null,
-          "description": null,
-          "customTelemetryTags": [],
-          "creatorId": "3ee17079-bbf9-4d06-bbbd-82aadfa7e6ff"
-        }
-      }
-    ],
     "versionMetadata": {
       "name": null,
       "description": null
